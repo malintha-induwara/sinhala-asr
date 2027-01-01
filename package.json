@@ -1,0 +1,9 @@
+{
+  "name": "sinhala-asr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Free Sinhala speech to text that runs entirely in the browser.",
+  "scripts": { "dev": "node scripts/dev.mjs" }
+}

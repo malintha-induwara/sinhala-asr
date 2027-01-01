@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sinhala speech to text</title>
+<meta name="description" content="Turn spoken Sinhala into text for free. Speak or upload a recording. Everything runs in your browser, so your voice never leaves your device.">
+<meta name="theme-color" content="#ffffff">
+<script src="theme.js"></script>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="start" data-tab="speak">
+<svg hidden>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5m-4.5 4L12 4.500 16.5 9M5 16v3h14v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <strong data-t="name">Sinhala Speech to Text</strong>
+  <div>
+    <button id="theme" role="switch" aria-checked="false" data-label="dark" aria-label="Dark mode"><svg class="moon" width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg><svg class="sun" width="20" height="20" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    <button id="language" lang="si">සිංහල</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 data-t="title">Turn spoken Sinhala into text</h1>
+    <p data-t="sub">Free. Your voice stays on your device.</p>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <p id="status" role="status"></p>
+      <span id="timer" aria-hidden="true"></span>
+      <button id="new" data-t="new">New</button>
+    </div>
+
+    <div class="start">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-speak" aria-controls="speak" data-tab="speak" data-t="speak">Speak</button>
+        <button role="tab" id="tab-upload" aria-controls="upload" data-tab="upload" data-t="uploadTab">Upload a file</button>
+      </div>
+      <div class="panel" id="speak" role="tabpanel" aria-labelledby="tab-speak">
+        <button id="mic" class="round" data-label="speak" aria-label="Speak"><svg width="36" height="36" aria-hidden="true"><use href="#i-mic"/></svg></button>
+        <p data-t="press">Press and start talking</p>
+      </div>
+      <div class="panel" id="upload" role="tabpanel" aria-labelledby="tab-upload">
+        <button id="choose"><svg width="30" height="30" aria-hidden="true"><use href="#i-up"/></svg><b data-t="choose">Choose a recording</b><span data-t="drop">or drop an audio or video file here</span></button>
+      </div>
+    </div>
+
+    <div id="text" lang="si" role="textbox" aria-multiline="true" aria-label="Your text" data-label="yourText" spellcheck="false"></div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <progress id="progress" max="1" hidden></progress>
+    <audio id="player" controls hidden></audio>
+
+    <button id="stop" class="round" data-label="stop" aria-label="Stop"><i></i></button>
+    <button id="cancel" data-t="cancel">Cancel</button>
+    <div class="actions">
+      <button id="copy" class="blue" data-t="copy">Copy text</button>
+      <button id="save" data-t="save">Save</button>
+      <button id="more"><svg width="20" height="20" aria-hidden="true"><use href="#i-mic"/></svg><span data-t="more">Speak more</span></button>
+    </div>
+  </div>
+  <button id="undo" data-t="undo" hidden>Bring back the last text</button>
+  <input id="file" type="file" accept="audio/*,video/*,.opus,.oga,.ogg,.m4a,.amr" hidden>
+</main>
+
+<footer>
+  <p data-t="privateText">Speech is recognised inside your browser. Your audio and text are never sent to a server.</p>
+  <p><span data-t="credit">Free and open source. Speech model:</span> <a href="https://huggingface.co/TelegramMessenger/TinyASR">TinyASR</a> (Apache 2.0).</p>
+  <p><a href="https://github.com/malintha-induwara/sinhala-asr">malintha-induwara/sinhala-asr</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
